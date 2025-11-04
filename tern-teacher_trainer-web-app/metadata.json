@@ -1,0 +1,5 @@
+{
+  "name": "TERN Teacher/Trainer Web App",
+  "description": "A web-based platform for Japanese language trainers to manage classes, track student performance, deliver content, and receive AI-powered support to optimize instruction.",
+  "requestFramePermissions": []
+}
