@@ -9,9 +9,20 @@ interface StudentPerformanceChartProps {
 }
 
 const StudentPerformanceChart: React.FC<StudentPerformanceChartProps> = ({ data, chartType = 'line' }) => {
+  // Map category values to display names
+  const getCategoryDisplayName = (category: string): string => {
+    const categoryMap: Record<string, string> = {
+      'script': 'Script',
+      'vocab': 'Vocabulary',
+      'quizzes': 'Quizzes',
+      'voice': 'Timed Tests',
+    };
+    return categoryMap[category] || category;
+  };
+
   const chartData = data.map(d => ({
     date: new Date(d.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
-    [d.category]: d.score,
+    [getCategoryDisplayName(d.category)]: d.score,
   })).reduce((acc, curr) => {
     const existing = acc.find(item => item.date === curr.date);
     if (existing) {
@@ -22,7 +33,7 @@ const StudentPerformanceChart: React.FC<StudentPerformanceChartProps> = ({ data,
     return acc;
   }, [] as Record<string, any>[]);
 
-  const categories = [...new Set(data.map(d => d.category))];
+  const categories = [...new Set(data.map(d => getCategoryDisplayName(d.category)))];
   const colors = ['#047857', '#0d9488', '#ec4899', '#f59e0b'];
 
   const ChartComponent = chartType === 'line' ? LineChart : BarChart;

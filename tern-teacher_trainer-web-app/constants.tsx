@@ -1,5 +1,5 @@
 import React from 'react';
-import type { Student, Class, PerformanceData, AssessmentData, UpcomingEvent, AttendanceRecord } from './types';
+import type { Student, Class, PerformanceData, AssessmentData, UpcomingEvent, AttendanceRecord, Push, PushAnalytics, ReviewItem } from './types';
 
 // --- Icon Components ---
 // A generic icon component factory to avoid repetition
@@ -26,37 +26,68 @@ export const IconMessageCircle = createIcon("M8.625 12a.375.375 0 11-.75 0 .375.
 export const IconDownload = createIcon("M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3");
 export const IconX = createIcon("M6 18L18 6M6 6l12 12");
 
-export const TernLogo = (props: React.SVGProps<SVGSVGElement>) => (
-    <svg viewBox="0 0 205 48" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
-        <path d="M36.63 21.44c.46-3.83.2-7.68-1.04-11.33-1.4-4.1-3.6-7.8-6.5-10.87C25.13 3.2 21.05 3.5 17.5 3.5c-3.1 0-6.14.73-8.8 2.1-4.8 2.4-8.6 6.5-10.4 11.4-.8 2.4-1.3 5-1.3 7.6 0 4.1.9 8.1 2.7 11.8.8 1.7 1.8 3.3 2.9 4.8 1.4 1.8 3 3.5 4.8 4.9 3.9 3.1 8.5 4.8 13.5 4.9h.2c5-.1 9.7-1.8 13.5-4.9 1.1-1 2.1-2.1 3-3.3 2.1-2.8 3.5-6 4.1-9.4z" fill="#047857" />
-        <path d="M12.9 22.14c-1.4-1.8-2.6-3.8-3.5-5.9-1.2-2.8-1.8-5.8-1.7-8.8 0-2.3.4-4.6 1.2-6.7C2.7 5.14 0 8.14 0 8.14c6.3 4.6 11.3 10.8 14.3 18.2 1.1 2.6 1.8 5.4 2 8.3-2-1.3-3.8-2.8-5.4-4.5z" fill="#10B981" />
-        <path d="M65.73 3.5h11.9v41h-11.9z" fill="#047857" />
-        <path d="M99.63 3.5h23.1v5.7h-16v10.5h16v5.7h-16v10.6h16v5.7h-23.1z" fill="#047857" />
-        <path d="M152.13 24c0-6.3-2.3-11.7-6.8-15.4-4.5-3.7-10.5-5.6-17.8-5.6h-16.3v41h16.3c7.3 0 13.3-1.9 17.8-5.6 4.5-3.8 6.8-9.1 6.8-15.4zm-12 12.5c-3 2.7-7.3 4.1-12.8 4.1h-9v-33h9c5.5 0 9.8 1.4 12.8 4.2 3.1 2.8 4.6 6.2 4.6 10.2s-1.5 7.4-4.6 10z" fill="#047857" />
-        <path d="M194.83 44.5h-13l-16-25.7v25.7h-12.2V3.5h13l16 25.7V3.5h12.2v41z" fill="#047857" />
-    </svg>
+export const TernLogo = (props: React.ImgHTMLAttributes<HTMLImageElement>) => (
+    <img src="/assets/tern-logo.png" alt="TERN" onError={(e) => {
+        // Fallback if image doesn't exist
+        const target = e.target as HTMLImageElement;
+        target.style.display = 'none';
+    }} {...props} />
 );
 // --- End Icon Components ---
 
 // --- Mock Data ---
 
 export const CLASSES: Class[] = [
-  { id: 1, name: 'JLPT N5 - Section A' },
-  { id: 2, name: 'JLPT N5 - Section B' },
-  { id: 3, name: 'JLPT N4 - Intermediate' },
+  { id: 1, name: 'JLPT N5 Section A' },
+  { id: 2, name: 'JLPT N5 Section B' },
 ];
 
-const studentNames = [
-    // South India
-    "Aishwarya Menon", "Ananya Nair", "Deepika Reddy", "Gayathri Iyer", "Indira Rao",
-    "Kavya Pillai", "Lakshmi Kumar", "Meera Krishnan", "Nithya Sharma", "Padma Venkatesh",
-    "Priya Das", "Radha Murthy", "Revathi Gopal", "Savitri Prasad", "Shanti Gupta",
-    "Shruti Desai", "Sita Subramanian", "Soumya Hegde", "Uma Patel", "Vasudha Joshi",
-    "Vidya Balan", "Amrita Singh", "Divya Bhatia", "Geetha Rajan", "Jyothi Verma",
-    // Northeast India
-    "Alisha Rai", "Bimala Gurung", "Choden Lepcha", "Diki Sherpa", "Esha Munda",
-    "Karma Bhutia", "Lhamo Tamang", "Maya Subba", "Pema Wangmo", "Rinzing Kazi",
-    "Sangita Chettri", "Sonam Lama", "Tashi Dolma", "Urmila Devi", "Yangchen Dukpa"
+// Section A students (25 students)
+const sectionAStudents = [
+    "Ankita Das",
+    "Bidisha Saikia",
+    "Roshni Deka",
+    "Ibarisha Nongrum",
+    "Merinda Marak",
+    "Thoibi Chanu",
+    "Ningthoujam Rani",
+    "Lalduhawmi Khiangte",
+    "Lalhmingmawii Pachuau",
+    "Kivika Zimik",
+    "Arenla Jamir",
+    "Dawa Bhutia",
+    "Sonam Lepcha",
+    "Soma Debbarma",
+    "Priya Reang",
+    "Aleena Joseph",
+    "Neha Kurian",
+    "Athira Nair",
+    "Gopika Menon",
+    "Sreelakshmi Pillai",
+    "Mounika Reddy",
+    "Keerthana Chennuri",
+    "Harika Koppula",
+    "Shanmathi Goud",
+    "Soujanya Kolluri"
+];
+
+// Section B students (15 students)
+const sectionBStudents = [
+    "Lhingneithem Kipgen",
+    "Bidyutika Bora",
+    "Chanu Ibemcha",
+    "T Rinching Bhutia",
+    "Roshni Doley",
+    "Elina Narzary",
+    "Zothanpari Khiangte",
+    "Meera Saji",
+    "Athira Pradeep",
+    "Keerthana Balan",
+    "Kalyani M",
+    "Deepika Reddy",
+    "Sirisha Ch",
+    "Navitha Kolluri",
+    "Chandana Pasupuleti"
 ];
 
 const generateAttendance = (studentId: number): AttendanceRecord[] => {
@@ -75,18 +106,24 @@ const generateAttendance = (studentId: number): AttendanceRecord[] => {
     return records;
 };
 
-export const STUDENTS: Student[] = studentNames.map((name, index) => {
-    const id = index + 1;
-    // Class 1 gets 25 students, Class 2 gets the rest (15)
-    const classId = index < 25 ? 1 : 2; 
-    return {
-        id,
+export const STUDENTS: Student[] = [
+    // Section A students (classId 1)
+    ...sectionAStudents.map((name, index) => ({
+        id: index + 1,
         name,
-        classId,
-        avatarUrl: `https://picsum.photos/seed/${id}/100/100`,
-        attendance: generateAttendance(id),
-    };
-});
+        classId: 1,
+        avatarUrl: `https://picsum.photos/seed/${index + 1}/100/100`,
+        attendance: generateAttendance(index + 1),
+    })),
+    // Section B students (classId 2)
+    ...sectionBStudents.map((name, index) => ({
+        id: sectionAStudents.length + index + 1,
+        name,
+        classId: 2,
+        avatarUrl: `https://picsum.photos/seed/${sectionAStudents.length + index + 1}/100/100`,
+        attendance: generateAttendance(sectionAStudents.length + index + 1),
+    })),
+];
 
 const generatePerformanceData = (studentId: number): PerformanceData[] => {
   const data: PerformanceData[] = [];
@@ -120,5 +157,290 @@ export const UPCOMING_EVENTS: UpcomingEvent[] = [
     { id: 2, classId: 1, title: 'Kanji Quiz (Week 5)', date: new Date(new Date().setDate(new Date().getDate() + 12)).toISOString().split('T')[0] },
     { id: 3, classId: 2, title: 'Oral Presentation', date: new Date(new Date().setDate(new Date().getDate() + 10)).toISOString().split('T')[0] },
     { id: 4, classId: 2, title: 'Chapter 8 Test', date: new Date(new Date().setDate(new Date().getDate() + 7)).toISOString().split('T')[0] },
-    { id: 5, classId: 3, title: 'Final Project Due', date: new Date(new Date().setDate(new Date().getDate() + 14)).toISOString().split('T')[0] },
+];
+
+// Content Push System Mock Data
+export const PUSHES: Push[] = [
+    {
+        id: 1,
+        title: 'Lesson 5 Vocabulary Review',
+        description: 'Review key vocabulary from Lesson 5 with flashcards and mini-quiz',
+        items: [
+            {
+                id: 'item-1',
+                type: 'flashcard',
+                title: 'Basic Greetings',
+                content: 'Practice common greetings: おはよう (ohayou), こんにちは (konnichiwa), こんばんは (konbanwa)',
+                estimatedTime: 5,
+                difficulty: 'beginner',
+                tags: ['JLPT N5', 'vocabulary'],
+            },
+            {
+                id: 'item-2',
+                type: 'quiz',
+                title: 'Vocabulary Quiz',
+                content: 'Test your understanding of Lesson 5 vocabulary',
+                questions: [
+                    {
+                        id: 'q1',
+                        type: 'mcq',
+                        question: 'What does おはよう mean?',
+                        options: ['Good morning', 'Good afternoon', 'Good evening', 'Good night'],
+                        correctAnswer: 'Good morning',
+                        points: 10,
+                    },
+                ],
+                estimatedTime: 8,
+                difficulty: 'beginner',
+                tags: ['JLPT N5', 'vocabulary'],
+            },
+        ],
+        target: { type: 'class', classIds: [1] },
+        state: 'live',
+        deadline: new Date(new Date().setDate(new Date().getDate() + 7)).toISOString(),
+        createdAt: new Date(new Date().setDate(new Date().getDate() - 2)).toISOString(),
+        createdBy: 1,
+        lessonTags: ['Lesson 5', 'JLPT N5'],
+        skillTags: ['vocabulary', 'reading'],
+        showModelAnswers: true,
+        allowRetries: true,
+        maxAttempts: 3,
+    },
+    {
+        id: 2,
+        title: 'Listening Comprehension Practice',
+        description: 'Practice listening skills with short audio snippets and comprehension questions',
+        items: [
+            {
+                id: 'item-3',
+                type: 'listening',
+                title: 'Daily Conversation',
+                content: 'Listen to a short conversation and answer the questions',
+                mediaUrl: '/audio/daily-conversation.mp3',
+                questions: [
+                    {
+                        id: 'q2',
+                        type: 'mcq',
+                        question: 'What time did they meet?',
+                        options: ['9 AM', '10 AM', '11 AM', '12 PM'],
+                        correctAnswer: '10 AM',
+                        points: 10,
+                    },
+                ],
+                estimatedTime: 10,
+                difficulty: 'intermediate',
+                tags: ['JLPT N5', 'listening'],
+            },
+        ],
+        target: { type: 'class', classIds: [1] },
+        state: 'live',
+        deadline: new Date(new Date().setDate(new Date().getDate() + 5)).toISOString(),
+        createdAt: new Date(new Date().setDate(new Date().getDate() - 1)).toISOString(),
+        createdBy: 1,
+        lessonTags: ['Lesson 6', 'JLPT N5'],
+        skillTags: ['listening', 'comprehension'],
+        showModelAnswers: true,
+        allowRetries: true,
+        maxAttempts: 2,
+    },
+    {
+        id: 3,
+        title: 'Speaking Drill: Self Introduction',
+        description: 'Practice introducing yourself in Japanese',
+        items: [
+            {
+                id: 'item-4',
+                type: 'speaking',
+                title: 'Record Your Introduction',
+                content: 'Record yourself introducing your name, age, and where you are from',
+                estimatedTime: 5,
+                difficulty: 'beginner',
+                tags: ['JLPT N5', 'speaking'],
+            },
+        ],
+        target: { type: 'individual', studentIds: [1, 2, 3, 4, 5] },
+        state: 'live',
+        deadline: new Date(new Date().setDate(new Date().getDate() + 3)).toISOString(),
+        createdAt: new Date(new Date().setDate(new Date().getDate() - 3)).toISOString(),
+        createdBy: 1,
+        lessonTags: ['Lesson 3', 'JLPT N5'],
+        skillTags: ['speaking', 'pronunciation'],
+        showModelAnswers: false,
+        allowRetries: true,
+        maxAttempts: 3,
+    },
+    {
+        id: 4,
+        title: 'Kanji Practice: Numbers',
+        description: 'Learn stroke order for number kanji',
+        items: [
+            {
+                id: 'item-5',
+                type: 'kanji',
+                title: 'Numbers 1-10',
+                content: 'Practice writing numbers in kanji',
+                kanjiData: {
+                    character: '一',
+                    strokeOrder: 'M 0,0 L 100,0',
+                    examples: ['一つ (hitotsu)', '一人 (hitori)', '一時間 (ichijikan)'],
+                },
+                estimatedTime: 8,
+                difficulty: 'beginner',
+                tags: ['JLPT N5', 'kanji'],
+            },
+        ],
+        target: { type: 'class', classIds: [1] },
+        state: 'scheduled',
+        scheduledAt: new Date(new Date().setDate(new Date().getDate() + 1)).toISOString(),
+        deadline: new Date(new Date().setDate(new Date().getDate() + 8)).toISOString(),
+        createdAt: new Date(new Date().setDate(new Date().getDate() - 5)).toISOString(),
+        createdBy: 1,
+        lessonTags: ['Lesson 4', 'JLPT N5'],
+        skillTags: ['kanji', 'writing'],
+        showModelAnswers: true,
+        allowRetries: true,
+        maxAttempts: 5,
+    },
+    {
+        id: 5,
+        title: 'Homework Pack: Week 5',
+        description: 'Mixed practice exercises for Week 5 content',
+        items: [
+            {
+                id: 'item-6',
+                type: 'homework',
+                title: 'Grammar Exercises',
+                content: 'Complete the grammar exercises from the textbook',
+                estimatedTime: 15,
+                difficulty: 'intermediate',
+                tags: ['JLPT N5', 'grammar'],
+            },
+            {
+                id: 'item-7',
+                type: 'quiz',
+                title: 'Reading Comprehension',
+                content: 'Read the passage and answer questions',
+                estimatedTime: 12,
+                difficulty: 'intermediate',
+                tags: ['JLPT N5', 'reading'],
+            },
+        ],
+        target: { type: 'class', classIds: [1] },
+        state: 'draft',
+        createdAt: new Date().toISOString(),
+        createdBy: 1,
+        lessonTags: ['Week 5', 'JLPT N5'],
+        skillTags: ['grammar', 'reading'],
+        showModelAnswers: true,
+        allowRetries: false,
+        maxAttempts: 1,
+    },
+];
+
+export const PUSH_ANALYTICS: PushAnalytics[] = [
+    {
+        pushId: 1,
+        sent: 25,
+        opened: 22,
+        started: 20,
+        completed: 18,
+        avgScore: 85.5,
+        avgTimeToComplete: 12.3,
+        completionRate: 72,
+        perStudent: STUDENTS.slice(0, 25).map((student, idx) => ({
+            studentId: student.id,
+            opened: idx < 22,
+            started: idx < 20,
+            completed: idx < 18,
+            score: idx < 18 ? Math.floor(Math.random() * 30) + 70 : undefined,
+            timeToComplete: idx < 18 ? Math.random() * 5 + 10 : undefined,
+            attempts: idx < 18 ? Math.floor(Math.random() * 2) + 1 : 0,
+        })),
+    },
+    {
+        pushId: 2,
+        sent: 25,
+        opened: 20,
+        started: 18,
+        completed: 15,
+        avgScore: 78.2,
+        avgTimeToComplete: 15.7,
+        completionRate: 60,
+        perStudent: STUDENTS.slice(0, 25).map((student, idx) => ({
+            studentId: student.id,
+            opened: idx < 20,
+            started: idx < 18,
+            completed: idx < 15,
+            score: idx < 15 ? Math.floor(Math.random() * 30) + 65 : undefined,
+            timeToComplete: idx < 15 ? Math.random() * 5 + 12 : undefined,
+            attempts: idx < 15 ? Math.floor(Math.random() * 2) + 1 : 0,
+        })),
+    },
+    {
+        pushId: 3,
+        sent: 5,
+        opened: 5,
+        started: 4,
+        completed: 3,
+        avgScore: 82.0,
+        avgTimeToComplete: 6.5,
+        completionRate: 60,
+        perStudent: STUDENTS.slice(0, 5).map((student, idx) => ({
+            studentId: student.id,
+            opened: idx < 5,
+            started: idx < 4,
+            completed: idx < 3,
+            score: idx < 3 ? Math.floor(Math.random() * 20) + 75 : undefined,
+            timeToComplete: idx < 3 ? Math.random() * 3 + 5 : undefined,
+            attempts: idx < 3 ? Math.floor(Math.random() * 2) + 1 : 0,
+        })),
+    },
+];
+
+export const REVIEW_QUEUE: ReviewItem[] = [
+    {
+        submissionId: 1,
+        pushId: 3,
+        pushTitle: 'Speaking Drill: Self Introduction',
+        studentId: 1,
+        studentName: STUDENTS[0].name,
+        itemId: 'item-4',
+        itemType: 'speaking',
+        submission: { audioUrl: '/audio/submission-1.mp3', duration: 45 },
+        submittedAt: new Date(new Date().setHours(new Date().getHours() - 2)).toISOString(),
+        rubric: {
+            criteria: ['Pronunciation', 'Fluency', 'Accuracy', 'Completeness'],
+            scores: [0, 0, 0, 0],
+        },
+    },
+    {
+        submissionId: 2,
+        pushId: 3,
+        pushTitle: 'Speaking Drill: Self Introduction',
+        studentId: 2,
+        studentName: STUDENTS[1].name,
+        itemId: 'item-4',
+        itemType: 'speaking',
+        submission: { audioUrl: '/audio/submission-2.mp3', duration: 52 },
+        submittedAt: new Date(new Date().setHours(new Date().getHours() - 5)).toISOString(),
+        rubric: {
+            criteria: ['Pronunciation', 'Fluency', 'Accuracy', 'Completeness'],
+            scores: [0, 0, 0, 0],
+        },
+    },
+    {
+        submissionId: 3,
+        pushId: 3,
+        pushTitle: 'Speaking Drill: Self Introduction',
+        studentId: 3,
+        studentName: STUDENTS[2].name,
+        itemId: 'item-4',
+        itemType: 'speaking',
+        submission: { audioUrl: '/audio/submission-3.mp3', duration: 38 },
+        submittedAt: new Date(new Date().setHours(new Date().getHours() - 8)).toISOString(),
+        rubric: {
+            criteria: ['Pronunciation', 'Fluency', 'Accuracy', 'Completeness'],
+            scores: [0, 0, 0, 0],
+        },
+    },
 ];

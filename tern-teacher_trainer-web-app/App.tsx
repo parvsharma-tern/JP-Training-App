@@ -8,6 +8,7 @@ import StudentDetail from './components/StudentDetail';
 import PlaceholderPage from './components/PlaceholderPage';
 import AttendanceTracker from './components/AttendanceTracker';
 import Reports from './components/Reports';
+import ContentManagement from './components/ContentManagement';
 
 const App: React.FC = () => {
   const [currentPage, setCurrentPage] = useState<Page>('dashboard');
@@ -29,11 +30,11 @@ const App: React.FC = () => {
     }
     switch (currentPage) {
       case 'dashboard':
-        return <Dashboard />;
+        return <Dashboard onSelectStudent={handleSelectStudent} />;
       case 'students':
         return <StudentList onSelectStudent={handleSelectStudent} />;
       case 'content':
-        return <PlaceholderPage title="Content Management" />;
+        return <ContentManagement />;
       case 'reports':
         return <Reports />;
       case 'attendance':

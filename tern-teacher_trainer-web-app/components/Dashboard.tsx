@@ -10,7 +10,11 @@ const StatCard: React.FC<{ label: string; value: string | number; }> = ({ label,
     </div>
 );
 
-const Dashboard: React.FC = () => {
+interface DashboardProps {
+    onSelectStudent?: (studentId: number) => void;
+}
+
+const Dashboard: React.FC<DashboardProps> = ({ onSelectStudent }) => {
     const [selectedClassId, setSelectedClassId] = useState<number>(CLASSES[0].id);
 
     const classStudents = useMemo(() => {
@@ -86,9 +90,12 @@ const Dashboard: React.FC = () => {
                         <div className="space-y-3">
                             {topStudents.map(student => (
                                 <div key={student.id} className="flex items-center justify-between">
-                                    <div className="flex items-center">
+                                    <div 
+                                        className={`flex items-center ${onSelectStudent ? 'cursor-pointer hover:opacity-80 transition-opacity' : ''}`}
+                                        onClick={() => onSelectStudent?.(student.id)}
+                                    >
                                         <img src={student.avatarUrl} alt={student.name} className="w-9 h-9 rounded-full mr-3" />
-                                        <p className="font-medium text-sm">{student.name}</p>
+                                        <p className="font-medium text-sm text-text-primary hover:text-primary transition-colors">{student.name}</p>
                                     </div>
                                     <p className="font-bold text-primary">{student.avgScore}%</p>
                                 </div>
